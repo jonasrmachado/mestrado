@@ -1,0 +1,27 @@
+# LaTeX intermediate files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.out
+*.toc
+*.synctex.gz
+*.synctex(busy)
+
+# PDF output
+*.pdf
+
+# Backup files
+*.bak
+*~
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+*.swp
+*.swo

@@ -1,0 +1,209 @@
+% ============================================================
+% TEMPLATE COMPLETO - TCC IFRS (ABNT)
+% ============================================================
+
+% Pass hyperref unicode option early
+\PassOptionsToPackage{unicode=true}{hyperref}
+% Pass babel language option early to avoid option clash
+\PassOptionsToPackage{brazilian}{babel}
+\documentclass[
+  12pt,
+  a4paper,
+  oneside,
+  chapter=TITLE,
+  section=TITLE
+]{abntex2}
+
+% ---- Pacotes essenciais ----
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{babel}
+\usepackage{times}
+\usepackage{indentfirst}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{geometry}
+\usepackage[alf]{abntex2cite}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{hyperref}
+
+% ---- Configuração de margens ABNT ----
+\geometry{
+  top=3cm,
+  bottom=2cm,
+  left=3cm,
+  right=2cm
+}
+
+% ---- Espaçamento ----
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+\renewcommand{\baselinestretch}{1.5}
+
+% ---- Configuração de hyperlinks e metadados ----
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=black,
+  pdftitle={Título do Trabalho},
+  pdfauthor={Nome do(a) Autor(a)}
+}
+
+% Preserva acentuação ao aplicar uppercase em strings do PDF (bookmarks)
+\pdfstringdefDisableCommands{%
+  \def\MakeTextUppercase#1{#1}%
+  \def\MakeUppercase#1{#1}%
+}
+
+% ============================================================
+% DADOS DO TRABALHO (preencha abaixo)
+% ============================================================
+\titulo{Título do Trabalho: subtítulo (se houver)}
+\autor{Nome completo do(a) autor(a)}
+\local{Cidade}
+\data{2026}
+\instituicao{%
+  Instituto Federal de Educação, Ciência e Tecnologia do Rio Grande do Sul
+  \par
+  Campus [XXXXX]
+}
+\tipotrabalho{Trabalho de Conclusão de Curso}
+\orientador{Nome do(a) orientador(a)}
+
+\begin{document}
+
+% ---- Elementos pré-textuais ----
+\pretextual
+
+% CAPA
+\begin{capa}
+  \center
+  \vspace*{1cm}
+  {\large\bfseries INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA}\\
+  {\large\bfseries DO RIO GRANDE DO SUL}\\
+  {\large\bfseries CAMPUS [XXXXX]}\\
+  \vspace{0.5cm}
+  {\large [NOME DO CURSO]}\\
+  \vfill
+  {\large Nome completo do(a) autor(a)}\\
+  \vfill
+  {\Large\bfseries Título do trabalho:}\\
+  {\large subtítulo (se houver)}\\
+  \vfill
+  {\large [Cidade]}\\
+  {\large [2026]}
+\end{capa}
+
+% FOLHA DE ROSTO (padrão abntex2)
+\begin{folhaderosto}
+  \begin{center}
+    {\large Nome completo do(a) autor(a)}\\
+    \vfill
+    {\Large\bfseries Título do trabalho:}\\
+    {\large subtítulo (se houver)}\\
+    \vspace{2cm}
+    \begin{minipage}{.5\textwidth}
+      \SingleSpacing
+      \imprimirpreambulo
+      \vspace{0.5cm}
+      \textbf{Orientador(a):} Nome do(a) orientador(a)\\
+    \end{minipage}
+    \vfill
+    {\large [Cidade]}\\
+    {\large [2026]}
+  \end{center}
+\end{folhaderosto}
+
+% RESUMO
+\begin{resumo}
+  \SingleSpacing
+  Resumo em português: apresente o problema, objetivos, métodos e principais resultados. Entre 150 e 500 palavras.
+  \vspace{0.5cm}
+  \noindent
+  \textbf{Palavras-chave}: palavra-chave 1; palavra-chave 2; palavra-chave 3.
+\end{resumo}
+
+% ABSTRACT
+\begin{resumo}[Abstract]
+  \begin{otherlanguage*}{english}
+    \SingleSpacing
+    Abstract in English: short description of problem, methods and results.
+    \vspace{0.5cm}
+    \noindent
+    \textbf{Keywords}: keyword1; keyword2; keyword3.
+  \end{otherlanguage*}
+\end{resumo}
+
+% LISTAS
+\pdfbookmark[0]{\listfigurename}{lof}
+\listoffigures*
+\cleardoublepage
+\pdfbookmark[0]{\listtablename}{lot}
+\listoftables*
+\cleardoublepage
+
+% SIGLAS (opcional)
+\begin{siglas}
+  \item[IFRS] Instituto Federal do Rio Grande do Sul
+\end{siglas}
+\cleardoublepage
+
+% SUMÁRIO
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\cleardoublepage
+
+% ============================================================
+% ELEMENTOS TEXTUAIS - Inclua os capítulos em arquivos separados se desejar
+% ============================================================
+\textual
+
+\chapter{INTRODUÇÃO}
+Texto da introdução. Para exemplos de citação autor-ano use \cite{exemplo2023}.
+
+\section{JUSTIFICATIVA}
+
+\section{OBJETIVOS}
+
+\subsection{Objetivo geral}
+
+\subsection{Objetivos específicos}
+
+\chapter{MÉTODOS}
+
+\chapter{REVISÃO DA LITERATURA}
+
+\chapter{RESULTADOS E DISCUSSÃO}
+
+\chapter{CONSIDERAÇÕES FINAIS}
+
+% ============================================================
+% PÓS-TEXTUAIS
+% ============================================================
+\postextual
+
+% REFERÊNCIAS (usa seu arquivo `referencias_Jonas.bib`)
+\bibliographystyle{abntex2-alf}
+\bibliography{referencias_Jonas}
+
+% APÊNDICES (opcional)
+\begin{apendicesenv}
+\partapendices
+\chapter{Apêndice A}
+Conteúdo do apêndice.
+\end{apendicesenv}
+
+% ANEXOS (opcional)
+\begin{anexosenv}
+\partanexos
+\chapter{Anexo A}
+Conteúdo do anexo.
+\end{anexosenv}
+
+\end{document}

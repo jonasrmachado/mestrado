@@ -1,0 +1,575 @@
+% ============================================================
+% TCC - INSTITUTO FEDERAL DO RIO GRANDE DO SUL (IFRS)
+% Modelo conforme normas ABNT
+% Convertido de TCC-IFRS_ABNT-ARQUIVO-_DOC.docx
+% ============================================================
+
+% Pass options to hyperref early to avoid option clash when class loads it
+\PassOptionsToPackage{unicode=true}{hyperref}
+
+\documentclass[
+  12pt,
+  a4paper,
+  oneside,
+  chapter=TITLE,
+  section=TITLE,
+  subsection=Title,
+  subsubsection=title
+]{abntex2}
+
+% ---- Pacotes essenciais ----
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{times}           % Fonte Times New Roman
+\usepackage{indentfirst}     % Recuo no primeiro parágrafo
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{microtype}
+% hyperref options passed earlier with \PassOptionsToPackage; do not load here.
+% hyperref will be loaded by the class or other packages.
+\usepackage{setspace}
+\usepackage{geometry}
+\usepackage[alf]{abntex2cite}     % Citações ABNT autor-ano
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+
+% ---- Configuração de margens ABNT ----
+\geometry{
+  top=3cm,
+  bottom=2cm,
+  left=3cm,
+  right=2cm
+}
+
+% ---- Espaçamento ----
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+\renewcommand{\baselinestretch}{1.5}
+
+% ---- Configuração de hyperlinks ----
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=black,
+  pdftitle={Título do Trabalho},
+  pdfauthor={Nome do(a) Autor(a)}
+}
+
+% Evita que comandos de uppercase quebrem strings do PDF (bookmarks/metadata)
+\pdfstringdefDisableCommands{%
+  \def\MakeTextUppercase#1{#1}% preserva acentuação nos bookmarks
+  \def\MakeUppercase#1{#1}% preserva acentuação nos bookmarks
+}
+
+% ============================================================
+% DADOS DO TRABALHO
+% ============================================================
+\titulo{Sistema de Avaliação de Inteligência Artificial no Apoio da Aprendizagem de Programção: Um estudo sobre um modelo multidimensional de comparaçao para guiar a escolha de modelos de IA aplicados à chatbots educacionais}
+%\maketitle{Um estudo sobre um modelo multidimensional de comparaçao para guiar a escolha de modelos de IA aplicados à chatbots educacionais}
+\author{Jonas Martinho Rodrigues Machado}
+\local{Porto Alegre}
+\data{2026}
+\instituicao{%
+  INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA
+  \\DO RIO GRANDE DO SUL
+  \\CAMPUS PORTO ALEGRE
+}
+\tipotrabalho{Trabalho de Conclusão de Mestrado}
+\preambulo{
+  Trabalho de Conclusão de Mestrado apresentado ao Curso de Mestrado Profissional em Informática na Educação
+  do Campus Porto Alegre do Instituto Federal de Educação, Ciência e
+  Tecnologia do Rio Grande do Sul como requisito parcial para a obtenção
+  do título de Mestre.
+}
+\orientador{Rodrigo Prestes Machado}
+\coorientador{Fabio Yoshimitsu Okuyama}  % descomente se houver
+
+% ============================================================
+\begin{document}
+
+% ---- Elementos pré-textuais ----
+\pretextual
+
+% ---- CAPA ----
+\begin{capa}
+  \center
+  \vspace*{1cm}
+  {\large\bfseries \imprimirinstituicao}
+  \vspace{0.5cm}
+  {\large MESTRADO PROFISSIONAL EM INFORMÁTICA NA EDUCAÇÃO}\\
+  \vfill
+  {\large Jonas Martinho Rodrigues Machado}\\
+  \vfill
+  {\Large\bfseries \imprimirtitulo}\\
+  {\large Um estudo sobre um modelo multidimensional de comparaçao para guiar a escolha de modelos de IA aplicados à chatbots educacionais}\\
+  \vfill
+  {\large [Porto Alegre]}\\
+  {\large [2026]}
+\end{capa}
+
+% ---- FOLHA DE ROSTO ----
+\begin{folhaderosto}
+  \begin{center}
+    {\large Jonas Martinho Rodrigues Machado}\\
+    \vfill
+    {\Large\bfseries Sistema de Avaliação de Inteligência Artificial no Apoio da Aprendizagem de Programção}\\
+    {\large Um estudo sobre um modelo multidimensional de comparaçao para guiar a escolha de modelos de IA aplicados à chatbots educacionais}\\
+    \vspace{2cm}
+    \hspace{.45\textwidth}
+    \begin{minipage}{.5\textwidth}
+      \SingleSpacing
+      \imprimirpreambulo
+      \vspace{0.5cm}
+
+      \textbf{Orientador(a):} Rodrigo Prestes Machado\\
+      \textbf{Coorientador(a):} Fabio Yoshimitsu Okuyama
+    \end{minipage}
+    \vfill
+    {\large Porto Alegre}\\
+    {\large [2026]}
+  \end{center}
+\end{folhaderosto}
+
+% ---- FICHA CATALOGRÁFICA ----
+% Obrigatória apenas para Teses e Dissertações.
+% Pode ser solicitada por e-mail para a biblioteca do seu Campus ou
+% gerada automaticamente em: https://ifrs.edu.br/ensino/bibliotecas/nossas-bibliotecas/
+%
+% \begin{fichacatalografica}
+%   \vspace*{\fill}
+%   \begin{center}
+%     \fbox{
+%       \begin{minipage}[c][8cm]{13.5cm}
+%         \small
+%         % Insira aqui a ficha catalográfica gerada
+%       \end{minipage}
+%     }
+%   \end{center}
+% \end{fichacatalografica}
+
+% ---- FOLHA DE CERTIFICAÇÃO / APROVAÇÃO ----
+\begin{folhadeaprovacao}
+  \begin{center}
+    {\large Nome completo do(a) autor(a)}\\
+    \vspace{0.5cm}
+    {\Large\bfseries Título:} subtítulo (se houver)\\
+    \vspace{1cm}
+    \hspace{.45\textwidth}
+    \begin{minipage}{.5\textwidth}
+      \SingleSpacing
+      \imprimirpreambulo
+      \vspace{0.5cm}
+
+      \textbf{Orientador(a):} [Nome do orientador]\\
+      \textbf{Coorientador(a):} [Nome do coorientador]
+    \end{minipage}
+    \vspace{1cm}
+
+    Aprovado em: Campus [nome do campus], [dia] de [mês] de [ano].
+
+    \vspace{1.5cm}
+    \textbf{BANCA EXAMINADORA}
+
+    \vspace{1.5cm}
+    \rule{10cm}{0.4pt}\\
+    Insira a titulação e o nome do orientador\\
+    Nome ou sigla da instituição
+
+    \vspace{1cm}
+    \rule{10cm}{0.4pt}\\
+    Insira a titulação e o nome do professor\\
+    Nome ou sigla da instituição
+
+    \vspace{1cm}
+    \rule{10cm}{0.4pt}\\
+    Insira a titulação e o nome do professor\\
+    Nome ou sigla da instituição
+  \end{center}
+\end{folhadeaprovacao}
+
+% ---- DEDICATÓRIA (opcional) ----
+% A dedicatória deve constar em uma página sem título. De preferência,
+% uma frase que expresse a homenagem a algo ou alguém em poucas palavras.
+%
+% \begin{dedicatoria}
+%   \vspace*{\fill}
+%   \begin{flushright}
+%     \textit{[Texto da dedicatória]}
+%   \end{flushright}
+% \end{dedicatoria}
+
+% ---- AGRADECIMENTOS (opcional) ----
+\begin{agradecimentos}
+  Texto em que o autor faz agradecimentos dirigidos àqueles que
+  contribuíram de maneira relevante à elaboração do trabalho, por exemplo:
+
+  Ao Conselho Nacional de Desenvolvimento Científico e Tecnológico (CNPq),
+  pela bolsa de estudos.
+\end{agradecimentos}
+
+% ---- RESUMO ----
+\begin{resumo}
+  \SingleSpacing
+  Apresenta brevemente o problema da pesquisa, objetivos e técnicas
+  utilizadas para solução do problema e conclusões. O resumo é apresentado
+  com espaçamento entre linhas simples, justificado e em parágrafo único
+  sem recuo na primeira linha, deve conter entre 150 a 500 palavras.
+
+  \vspace{0.5cm}
+  \noindent
+  \textbf{Palavras-chave}: palavra-chave 1; palavra-chave 2; palavra-chave 3.
+\end{resumo}
+
+% ---- ABSTRACT ----
+\begin{resumo}[Abstract]
+  \begin{otherlanguage*}{english}
+    \SingleSpacing
+    Versão do resumo em língua inglesa, com 150 a 500 palavras, em parágrafo
+    único. Espaçamento entrelinhas simples, sem recuo de parágrafo.
+
+    \vspace{0.5cm}
+    \noindent
+    \textbf{Keywords}: keyword 1; keyword 2; keyword 3.
+  \end{otherlanguage*}
+\end{resumo}
+
+% ---- LISTA DE ILUSTRAÇÕES (opcional) ----
+\pdfbookmark[0]{\listfigurename}{lof}
+\listoffigures*
+\cleardoublepage
+
+% ---- LISTA DE TABELAS (opcional) ----
+\pdfbookmark[0]{\listtablename}{lot}
+\listoftables*
+\cleardoublepage
+
+% ---- LISTA DE ABREVIATURAS E SIGLAS (opcional) ----
+\begin{siglas}
+  \item[IA] Inteligência Artificial
+  \item[IFRS] Instituto Federal do Rio Grande do Sul
+  \item[RAG] Retrieval-Augmented Generation
+  \item[LLM] Large Language Model
+  \item[UNESCO] Organização das Nações Unidas para a Educação, a Ciência e a Cultura
+  %\item[CEP]   Comitê de Ética e Pesquisa
+  %\item[CNPq]  Conselho Nacional de Desenvolvimento Científico e Tecnológico
+  \item[CAPES] Coordenação de Aperfeiçoamento de Pessoal de Nível Superior
+  \item[ONU]   Organização das Nações Unidas
+  \item[BNCC] Base Nacional Comum Curricular
+  \item[API] Application Programming Interface
+  \item[MEC] Ministério da Educação
+  \item[ACM] Association for Computing Machinery
+  \item[IEEE] Institute of Electrical and Electronics Engineers
+  \item[ABNT] Associação Brasileira de Normas Técnicas
+  \item[ChatGPT] Chat Generative Pre-trained Transformer
+\end{siglas}
+
+% ---- SUMÁRIO ----
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\cleardoublepage
+
+% ============================================================
+% ELEMENTOS TEXTUAIS
+% ============================================================
+\textual
+
+% ---- CAPÍTULO 1: INTRODUÇÃO ----
+\chapter{INTRODUÇÃO}
+
+A introdução deve fornecer uma visão global e o tema do trabalho.
+Para citaçoes, utilize o formato autor-data, por exemplo: (SOBRENOME, ano). O número da página deve ser incluído apenas para citações diretas, por exemplo: (SOBRENOME, ano, p. xx).
+Para fazer uma citação em tex use \textbackslash cite\{chave\} que vai sair assim: \cite{MinistriodaEducao2025}
+\section{JUSTIFICATIVA}
+
+Explicitar e justificar a importância da escolha do tema investigado. \cite{Alario-Hoyos2024} \cite{deJesus2023} \cite{Rahman2025}
+
+\section{OBJETIVOS}
+
+Partindo da hipótese previamente definida, os objetivos a seguir descritos objetivam orientar a condução do estudo, 
+indicando os resultados esperados e a contribuição do trabalho para a área de conhecimento.
+
+\subsection{Objetivo geral}
+
+Apresentar uma estrutura de avaliação comparativa dos modelos de IA e aplicar, a partir de \emph{benchmark}, para apontar 
+solucções competitivas que podem guiar a escolha de modelos de IA aplicáveis no contexto de um \emph{chatbot} de ensino de linguagem de 
+programação a ser utilizado por alunos de disciplinas de programação web dos cursos ofertados pelo IFRS-Poa.
+
+
+\subsection{Objetivos específicos}
+Identificam-se assim os seguintes objetivos específicos para o presente estudo:
+\begin{itemize}
+  \item Realizar um levantamento de modelos de IA aplicados no contexto de chatbots educacionais, 
+  com foco em modelos de linguagem natural (LLMs) e técnicas de \emph{Retrieval-Augmented Generation} (RAG),
+  verificando ainda as aplicações no ensino da programação;
+  \item Analisar, através da pesquisas realizadas, as melhorias propostas nos modelos de IA analisados e as técnicas empregadas 
+  para comparação, identificando as dimensões, métricas e técnicas de avaliação utilizadas;
+  \item Propor um modelo multidimensional de comparação para guiar a escolha de modelos de IA aplicados à chatbots educacionais,
+  considerando as dimensões de desempenho e consequentemente a adequação pedagógica;
+  \item Aplicar o modelo proposto em um benchmark comparativo de modelos de IA para chatbots educacionais.
+  \item Analisar os resultados do benchmark e discutir as implicações para a escolha de modelos de IA em chatbots educacionais.
+\end{itemize}
+% ---- CAPÍTULO 2: MÉTODOS ----
+\chapter{MÉTODOLOGIA}
+
+%Descrever os procedimentos relacionados com o tipo de pesquisa escolhido,
+%permitindo a reprodutibilidade do estudo e atendendo aos objetivos do trabalho.
+
+
+% ---- CAPÍTULO 3: REVISÃO DA LITERATURA ----
+\chapter{REVISÃO DA LITERATURA}
+
+%A bibliografia deve ser relevante ao tema. As citações precisam ser utilizadas de forma contextualizada.
+
+%Caso o tipo de estudo do TCC for revisão narrativa, em vez do título
+%REVISÃO DE LITERATURA, pode-se colocar um título relacionado ao tema e
+%subdividir este capítulo em seções.
+
+%Para formatar as citações, consulte o Manual para elaboração de trabalhos
+%acadêmicos do IFRS, disponível em:
+%\url{https://dspace.ifrs.edu.br/xmlui/bitstream/handle/123456789/1899/1234567891899.pdf}
+
+Para o desenvolvimento do presente trabalho e a fundamentação da temática explorada, faz-se 
+necessário a investigação e apropriação do conhecimento disponível acerca do tema e dos trabalhos 
+existentes. Para tal, procedeu-se com a revisão bibliográfica conforme preconizado por 
+(citar autores).\\
+Adotou-se inicialmente como procedimento metodológico a pesquisa com alguns critérios previamente 
+definidos. As buscas foram efetuadas nos principais repositórios de periódicos da área de 
+informática: IEEE, ACM, Scopus (ScienceDirect) e Arxiv. Considerando que vários assuntos chave 
+da pesquisa (IA, RAG, benchmark e software) dizem respeito à área de tecnologia da informação, 
+entendeu-se pertinente a busca nestas bases. Em relação a elaboração da String de Busca, 
+  utilizaram-se inicialmente as seguintes palavras-chaves: \emph{Artificial Inteligence}, \emph{Chatbot}, 
+\emph{Benchmark}, \emph{RAG}, \emph{Programming Languages}. Adicionalmente, o Portal de Periódicos da CAPES foi 
+utilizado, com o intuito de pesquisar as produções em língua portuguesa, mas não foi tabelado 
+seus resultados, uma vez que todas as buscas retornaram resultados insatisfatórios nos diversos 
+cenários das strings elaboradas.\\
+Quanto às restrições de busca, optou-se pela seleção de artigos, dos tipos conference papers e 
+journals, que contemplassem os anos de 2022 a 2025. A escolha do ano de início justifica-se 
+pelo advento do lançamento do primeiro grande modelo de IA, o ChatGPT. Já o ano final diz respeito 
+a uma definição necessária para que outras etapas do trabalho de pesquisa sejam atendidas. Também, 
+variando de cada repositório, buscou-se selecionar as publicações da área de ciência da computação, 
+engenharias, ou ainda, ciências exatas.\\
+O quadro 1 apresenta os resultados das pesquisas efetuadas. A estratégia para seleção e 
+posterior análise dos artigos baseou-se na metodologia PICO, acrônimo traduzido para população, 
+intervenção, comparação e resultados. Outras variações deste acrônimo incluem aspectos como tempo 
+e tipo de estudo. Este modelo é comumente usado em estudos na área da saúde, nas revisões 
+integrativas, que possuem, entre outras características, as buscas por estudos primários a 
+partir de strings de busca aprimoradas para cada local de busca, utilizando os descritores 
+adequados, bem como registros de resultados da pesquisa apoiados por ferramentas de software 
+gerenciadores de referências bibliográficas.\\
+A seleção dos artigos deu-se a partir da verificação de informações preliminares acerca das 
+publicações, quais sejam título, resumo e palavras-chave. Nesses estudos buscava-se identificar 
+rapidamente se a produção apresentava elementos que indicassem a aplicação de um método no estudo, 
+se a população do estudo possuía similaridade com o grupo de nosso interesse e se elementos 
+técnicos relacionados ao uso de IA ou métricas de avaliação estavam ali apresentados.\\
+Sobre a primeira string de Busca (STR 1), observou-se uma falha em sua estruturação e seus 
+resultados. O uso excessivo de palavras e a abertura de muitas possibilidades através do uso do 
+conectivo “OR”, aplicado sobre a base de dados da IEEE, revelou um número significativo de 
+publicações, que ao serem analisadas, restaram por apresentar um baixo número de artigos 
+selecionados, o que aponta para uma má formação da cadeia de busca.\\
+A partir desse resultado, procedeu-se com refinamentos na estratégia para as pesquisas 
+subsequentes nas bases de dados. O primeiro deles foi utilizar, sempre que possível, os 
+dicionários próprios das bases de dados (thesaurus) para aumentar a precisão das buscas e 
+eliminar ao máximo a necessidade de conectivos do tipo “OU”. Outra melhoria adotada foi 
+separar as buscas por artigos agrupando em conjuntos de três palavras-chave, utilizando o 
+conectivo “AND”, nos principais assuntos de interesse deste estudo.
+\subsection{Análise dos artigos selecionados} 
+Nesta seção serão discutidos os artigos selecionados e as contribuições para esta pesquisa, 
+bem como as lacunas de oportunidades encontradas.\\
+Embora não fizesse parte da estratégia de busca, alguns estudos se destacam pelo caráter 
+exploratório das publicações existentes, constituindo estudos de levantamento do estado da arte. 
+Nestes, \citeonline[Amos et al., 2025] e \citeonline[Chang et al., 2024] apresentam uma extensa pesquisa dos trabalhos 
+que envolvem o uso de LLMs, onde o primeiro explora o ensino de programação e traz resultados 
+mais voltados a identificar número de trabalhos e quantidade de citações referentes aos países, 
+instituições e autores que lideram estes estudos, bem como palavras-chave encontradas. Este estudo 
+é um importante documento para reforçar a pertinência do tema e apresentar algumas tendências 
+exploratórias, como o uso de IA na programação e no ensino de linguagens, a discussão acerca da 
+necessidade de um olhar profissional sobre a qualidade das respostas geradas pelo modelo do IA e 
+as sensações dos estudantes acerca do uso da inteligência artificial na programação. Já o estudo 
+de \citeonline[Chang et al., 2024] apresenta uma estrutura voltada para a avaliação das LLMs, promovendo uma 
+classificação dos estudos em: o que avaliar (áreas de atuação da IA), como avaliar (quais tipos de 
+benchmarks), onde avaliar (quais benchmarks existem). O estudo propõe algumas dimensões mais amplas 
+de avaliação das LLMs, como a integridade, confiabilidade, etc, estimulando a avaliação das LLMs 
+como uma “nova disciplina” que deve ser explorada com testes mais profundos e que nos guiem para a 
+própria melhoria dos modelos.\\
+Sobre o ponto de vista do uso educacional, o trabalho de \citeonline[Amos et al., 2025] é reforçado pelo 
+estudo de \citeonline[Bhatt et al., 2025] que apresenta aplicação prática de ensino de programação e criação 
+de códigos, principalmente na linguagem Python, em atividades de ensino envolvendo turmas de 
+programação em disciplinas do ensino superior da área de computação. O estudo reforça possibilidades 
+ do uso da IA como esclarecer conceitos e promover um apoio significativo no aprendizado. Os 
+ resultados se basearam na resposta a pesquisa de satisfação dos alunos (de diferentes níveis de 
+ experiência em programação), que demonstraram em grande parte dos casos serem usuários ativos da 
+ IA para atividades de programação, mas demonstram níveis de confiança que oscilam entre os 
+ usuários mais frequentes e menos. Neste aspecto, esta revisão identificou que a preocupação 
+ com a confiabilidade na ferramenta pode comprometer sua aplicação e reforça a necessidade da 
+ melhoria de estudos que de forma mais objetiva, desconsiderando aspectos como sensação dos 
+ usuários, podem auxiliar no avanço das tecnologias existentes e no auxílio da escolha por 
+ parte dos entusiastas ou leigos.\\
+No que ainda se refere aos modelos de IA aplicados às tarefas de programação, o estudo de 
+\citeonline[Almanasra & Suwais, 2025] traz a automação da geração de códigos em duas das principais 
+linguagens de programação mais usadas, Python e Java, onde o ChatGPT foi testado na implementação 
+códigos para problemas de programação em diferentes níveis de complexidade e validando estes 
+códigos num \emph{benchmark} (\emph{LeetCode Suite}), avaliando tempo de execução e eficiência de memória. O 
+estudo concluiu de modo geral que os códigos gerados em Java possuem menores tempos de execução, 
+enquanto as soluções geradas na linguagem Python se destacam por um uso mais otimizado de memória. 
+Estas conclusões podem guiar na escolha da melhor linguagem de programação a depender da categoria 
+e complexidade do problema. \citeonline[Vethika et al., 2025] introduzem o uso de RAG como forma de melhoria 
+da qualidade de geração dos códigos de programação do modelo \emph{Llama 3}, validando num escopo de 120 
+tarefas de 2 \emph{benchmarks}: \emph{HumanEval} e \emph{MBPP}. Os resultados apresentaram um bom resultado de 
+desempenho, mas apresentaram análises limitadas a tempo de respostas, semântica do código e o 
+contexto de uso do RAG. \\
+De igual campo de interesse no que se refere ao uso educacional da IA, os trabalhos de 
+\citeonline[Alario-Hoyos et al.,2024], \citeonline[Qu et al., 2024] e \citeonline[Richard et al., 2024] abordam o uso de RAG como uma 
+técnica de melhoria de entrega das informações com uma precisão melhorada em relação às respostas 
+mais genéricas de uma LLM. Estes estudos apresentam aplicações de chatbots educacionais para 
+dúvidas de cursos de linguagens de programação e fundamentos de redes, entre outros. 
+\citeonline[Richard et al., 2024] apresentam uma pesquisa bibliográfica mais rica, mostrando vários casos de 
+sistemas educacionais de outras áreas de conhecimento como engenharia, ou ainda dúvidas sobre 
+processos internos das instituições (admissão, por exemplo). Sua contribuição foi apresentar 
+um modelo de aplicação do RAG com implementações de persistência de dados, armazenamento de 
+sessões de usuário e chats individualizados como forma de recuperação de contexto e melhoria da 
+exatidão nas respostas. Seus resultados principais consistiram num chatbot educacional capaz de 
+promover uma interface de comunicação e facilitar o entendimento dos alunos acerca dos materiais 
+gerados pelos professores. No trabalho de \citeonline[Qu et al., 2024], o RAG foi uma técnica utilizada para resolver 
+três problemas identificados pelo autor: checagem dos fatos, feedback do usuário e atualização de 
+conteúdo. O esforço do trabalho consistia em desenvolver um framework pedagógico para uso de IA 
+generativa num ambiente de aprendizagem online voltado para alunos de cursos de ciência da 
+computação, considerando uma série de aspectos éticos e comportamentais desejados. Adicionalmente, 
+apresenta uma arquitetura de sistema desenvolvido e por fim apresenta os casos de uso do sistema 
+desenvolvido, bem como um feedback (apenas em forma de relato) positivo por parte dos alunos. Já 
+para \citeonline[Alario-Hoyos et al., 2024], o RAG foi uma técnica importante para que seus cursos no estilo MOOCs 
+fossem modernizados e integrados a um modelo de chatbot educacional voltado aos alunos de primeiro 
+ano de disciplinas de programação do curso de Programação de Sistemas. Esta ferramenta, que guiou 
+uma bem aplicada metodologia de coleta de dados, analisou logs de interação entre alunos e coletou 
+respostas de alguns representantes destes grupos sobre aspectos como motivos para uso do chatbot, 
+percepção sobre utilidade deste uso, confiabilidade nas respostas. Os resultados foram bastante 
+positivos no sentido de percepção positiva dos alunos e aceitação ao uso da ferramenta. Outro 
+achado interessante foi uma predisposição de uso futuro por parte dos alunos para dúvidas 
+relacionadas a outros cursos e uma preferência que houvesse uma segmentação, ou seja, que cada 
+área de conhecimento possuísse um chatbot específico, em detrimento de um único de propósito geral. 
+As conclusões apontam para oportunidades de investigação, como uma verificação de chatbot de amplo 
+propósito contra chatbots de domínio específico, uso de prompts e melhorias de performance, bem 
+como o uso e comparação de outras LLMs e seus resultados.\\ 
+Ainda na temática do uso do RAG associada ao uso de um chatbot educacional, 
+\citeonline[Khan et al., 2025] apresentam no contexto de testes de aptidão para pós-graduados 
+em engenharia, elaboraram um sistema de comparação e avaliação de duas LLMs (Phi-3 e Llama3) 
+em variações de modelos RAG testados e considerando análises como veracidade e relevância da 
+resposta, além de latência destes modelos, em benchmarks como Chatbot Arena e Open LLM 
+Leaderboard. As conclusões foram quantitativamente comprovadas, mostrando que o Phi-3 possuía 
+menor tempo de latência, mas menor qualidade nas respostas em comparação ao Llama.
+Na continuidade da exploração dos estudo que buscam a comparação entre modelos de IA, e 
+somando-se ao estudo de \citeonline[Chang et al., 2024] apresentado anteriormente, destaca-se o 
+estudo de \citeonline[Rocchietti et al., 2025]. Neste trabalho, apresenta-se um modelo comparativo 
+de uma LLM de grande porte (ChatGPT) contra modelos menores que passaram por processos de 
+treinamento e podem entregar resultados satisfatórios, num contexto de reescrita de conversas 
+para busca de respostas destes sistemas. O uso de datasets auxilia nos processos de melhoramento 
+das LLMs (fine-tuning), viabiliza o uso de modelos menores, o que reduz os custos computacionais 
+e o consumo de energia. A partir deste dataset e uma análise comparativa do desempenho destas LLMs, 
+foi possível concluir que, de forma geral, o ChatGPT apresenta os melhores resultados, mas após 
+as melhorias e treinamentos, foi superado por modelos como Llama-2 quando assunto se relaciona 
+à eficácia da reescrita. Outro modelo de destaque foi o Flan-T5, que apresentou um desempenho 
+bastante interessante e consolidou-se como um modelo mais econômico no que se refere ao uso de 
+recursos computacionais e economia de energia.\\
+Quando falamos de comparação dos grandes modelos de mercado, o recente trabalho de 
+\citeonline[Rahman et al., 2025] explora de forma bastante aprofundada as principais 
+características e diferencias dos modelos dominantes: DeepSeek, ChatGPT e Gemini. 
+Trata-se de um estudo que envolve uma pesquisa do estado da arte destes três modelos, 
+buscando principalmente mapear e elucidar seus comportamentos e estrutura de cada modelo e 
+uma taxonomia distribuindo os modelos e suas versões nas atividades de lógica, codificação e 
+conhecimento geral. Por fim, agrupa os resultados contra uma série de benchmarks de mercado e 
+apresenta nos resultados a superiodade do DeepSeek em análises lógicas e matemáticas, enquanto 
+o ChatGPT se destaca em interação e geração de códigos. O Gemini possui bons resultados em 
+múltiplas tarefas, mas chama a atenção pelo elevado uso de recursos computacionais.\\
+Nesse sentido, o trabalho que se julgou mais rico metodologicamente foi o de 
+\citeonline[Xu et al., 2025]. Considerando a proposta de uma arquitetura de avaliação, 
+com dimensões (chamadas pelos autores de categorias) bem definidas, métricas e uma sistemática 
+de comparação de três LLMs selecionadas para avaliar a capacidade de raciocínio lógico destes 
+modelos de IA, nas quais foram avaliadas estatisticamente o desempenho das respostas para 
+diferentes datasets, comparando situações como o tipo de lógica avaliada (apresentada pelos 
+autores como dedutiva, indutiva e abdutiva, além de uma forma mista), o número de tentativas, 
+e as variações de precisão das informações prestadas. Por fim, concluem os autores que uma LLM 
+de amplo uso como o ChatGPT não entregou bons resultados nesta tarefa	de raciocínio lógico, 
+principalmente nas análises lógicas indutivas. Ainda assim, aspectos como alucinações eram 
+mais comuns e frequentes em modelos menores, o que reforça o caráter	de uma análise 
+multidimensional	de desempenho para que em cada contexto se explore o melhor	de cada modelo.\\
+De forma resumida e consolidando o conhecimento obtido através desta etapa	de estudos, 
+observou-se que a exploração do uso da inteligência artificial na educação é um fenômeno 
+já bem disseminado, tendo os chatbots educacionais um papel	de protagonismo. Viu-se 
+ainda que as técnicas	de melhoria dos modelos, seja por meio	de RAG ou treinamento a partir 
+de datasets, já estão também bem consolidadas, o que ainda aponta para uma tendência	
+de modelos específicos serem preferidos em detrimento	de LLMs maiores	e generalistas. 
+Por fim, as oportunidades	de estudos	e lacunas apontam para a necessidade	de propostas 
+multidimensionais	de avaliação	e benchmarks que auxiliem no processo	de tomada	de decisão	
+de qual modelo	de inteligência representa	o melhor custo-benefício, considerando por exemplo, 
+além dos aspectos	de qualidade das respostas, uma intensificação nas análises_de consumo_de 
+hardware	e custos associados, bem como aspectos_de sustentabilidade	e segurança do uso destes 
+modelos. Não menos importante, os datasets usados por essas LLMs representam um ponto_de 
+aprofundamento	e discussão, uma vez que a seleção_de dados_de qualidade	e os processos_de 
+curadoria envolvidos nesta análise.
+
+
+
+% ---- CAPÍTULO 4: RESULTADOS E DISCUSSÃO ----
+%\chapter{RESULTADOS E DISCUSSÃO}
+\chapter{RESULTADOS PRELIMINARES}
+A partir da revisão de literatura realizada, foram identificados as oportunidades de aprofundamento de estudos
+que possam contribuir para a validação da hipótese proposta neste trabalho. De forma geral, como anteriormente mencionado,
+há esforços de pesquisa que a apontam que os modelos de IA não generalistas, ou seja, aqueles que são treinados para tarefas 
+específicas, podem apresentar um desempenho superior em comparação com os modelos de IA generalistas, como os LLMs, 
+quando aplicados a tarefas específicas. No entanto, ainda há uma lacuna de pesquisa em relação à comparação sistemática entre 
+modelos de IA generalistas e não generalistas, bem como a necessidade de trabalhos que proponham modelos de comparação multidimensionais 
+para guiar a escolha de modelos de IA aplicados à chatbots educacionais.
+Dessa forma, a partir da revisão de literatura realizada, foram identificados os seguintes resultados preliminares:
+\subsection{Modelo Multidimensional Proposto}
+A partir da análise dos trabalhos relacionados, montou-se a primeira ideia de proposto um modelo multidimensional de comparação para 
+guiar a escolha de modelos de IA aplicados à chatbots educacionais aplicados ao ensino de programação, considerando as dimensões e 
+métricas preliminarmente identificadas na literatura, bem como algumas técnicas já utilizadas para comparação de modelos de IA. 
+O modelo proposto é apresentado no quadro %\ref{quadro:modelo_multidimensional}.
+% ---- CAPÍTULO 5: CONSIDERAÇÕES FINAIS ----
+\chapter{CONSIDERAÇÕES FINAIS}
+
+As considerações finais apresentam uma síntese dos principais resultados
+alcançados no trabalho. Nesta seção, também podem ser apresentadas as
+perspectivas com base nos resultados alcançados.
+
+% ============================================================
+% ELEMENTOS PÓS-TEXTUAIS
+% ============================================================
+\postextual
+
+% ---- REFERÊNCIAS ----
+\bibliographystyle{abntex2-alf}
+\bibliography{referencias_Jonas}
+% Para formatar as referências, consulte o Manual para elaboração de
+% trabalhos acadêmicos do IFRS:
+% https://dspace.ifrs.edu.br/xmlui/bitstream/handle/123456789/1899/1234567891899.pdf
+
+% ---- APÊNDICE A (opcional) ----
+\begin{apendicesenv}
+\partapendices
+
+\chapter{[NOME DO APÊNDICE]}
+
+O apêndice consiste em um documento produzido pelo autor da pesquisa que
+tem como objetivo complementar a leitura, oferecendo uma visão mais ampla
+sobre os resultados obtidos ao longo das etapas da investigação realizada.
+Inserir um apêndice para cada documento (se houver).
+
+\end{apendicesenv}
+
+% ---- ANEXO A (opcional) ----
+\begin{anexosenv}
+\partanexos
+
+\chapter{[NOME DO ANEXO]}
+
+O anexo consiste em um documento utilizado durante a pesquisa e mencionado
+no texto, mas que não tenha sido criado pelo pesquisador. Inserir um anexo
+para cada documento (se houver).
+
+\end{anexosenv}
+
+\end{document}
